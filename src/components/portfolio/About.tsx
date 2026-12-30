@@ -1,26 +1,35 @@
 export const About = () => {
   return (
-    <section id="about" className="py-24 px-6 relative bg-background">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(270_86%_86%_/_0.15),hsl(236_69%_70%_/_0.1),transparent_70%)]" />
-      
-      <div className="container mx-auto relative z-10">
-        <h2 className="text-5xl font-bold mb-12 text-center bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-          About Me
-        </h2>
-        
+    <section id="about" className="py-24 px-6 relative bg-[#090612] overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_50%_50%,rgba(80,32,122,0.22),transparent_70%)]" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="text-center mb-12">
+          <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-[#838CE5] mb-3">
+            Background
+          </p>
+          <h2 className="text-4xl md:text-5xl font-medium tracking-[-0.02em] text-white">
+            About{" "}
+            <span className="bg-gradient-to-r from-[#D6B9FC] to-[#838CE5] bg-clip-text text-transparent">
+              Me
+            </span>
+          </h2>
+        </div>
+
         <div className="max-w-3xl mx-auto">
-          <div className="backdrop-blur-sm bg-card/80 rounded-3xl p-8 md:p-12 border border-primary/20 shadow-[var(--shadow-blend)] hover:shadow-[0_0_80px_hsl(var(--primary)/0.5),0_0_100px_hsl(var(--secondary)/0.3)] transition-all duration-500">
-            <p className="text-lg text-foreground mb-6 leading-relaxed">
-              I'm a passionate developer with a keen eye for design and a love for creating 
-              seamless user experiences. With good knowledge in modern web technologies, I bring 
-              ideas to life through clean, efficient code.
+          <div className="backdrop-blur-xl bg-[#130E22]/75 rounded-3xl p-8 md:p-12 border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.65)] hover:border-[#D6B9FC]/35 transition-all duration-500">
+            <p className="text-base md:text-lg text-white/90 mb-6 leading-relaxed">
+              I&apos;m a passionate full-stack developer with a keen eye for design
+              and a love for creating seamless user experiences. With strong
+              experience across the MERN stack and modern frontend tooling, I
+              bring ideas to life through clean, maintainable code.
             </p>
-            <p className="text-lg text-foreground mb-6 leading-relaxed">
-              My journey in web development started with a curiosity about how things work 
-              on the internet, and has evolved into a career focused on building scalable, 
-              accessible, and beautiful web applications.
+            <p className="text-base md:text-lg text-[#9E96B8] leading-relaxed">
+              My journey in web development started with a curiosity about how
+              systems work under the hood, and has evolved into building
+              scalable, secure, and visually refined web applications—from
+              role-based incident platforms to AI-assisted tools.
             </p>
-           
           </div>
         </div>
       </div>

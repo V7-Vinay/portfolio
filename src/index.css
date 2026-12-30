@@ -2,97 +2,79 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Design System: Deep Obsidian-Purple (#090612 / #50207A), Lavender (#D6B9FC), Periwinkle (#838CE5) */
 
 @layer base {
   :root {
-    /* Black background */
-    --background: 0 0% 8%;
-    --foreground: 0 0% 98%;
+    /* Deep obsidian-purple background matching reference UI */
+    --background: 258 48% 5%;
+    --foreground: 260 30% 97%;
 
-    /* Cards with subtle tint */
-    --card: 0 0% 12%;
-    --card-foreground: 0 0% 98%;
+    /* Translucent dark purple-tinted cards */
+    --card: 258 42% 9%;
+    --card-foreground: 260 30% 97%;
 
-    --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 258 42% 9%;
+    --popover-foreground: 260 30% 97%;
 
-    /* #D6B9FC - Lavender */
-    --primary: 270 86% 86%;
-    --primary-foreground: 0 0% 10%;
+    /* #D6B9FC - Soft Lavender */
+    --primary: 266 91% 86%;
+    --primary-foreground: 258 48% 7%;
 
     /* #838CE5 - Periwinkle */
-    --secondary: 236 69% 70%;
-    --secondary-foreground: 0 0% 10%;
+    --secondary: 234 65% 71%;
+    --secondary-foreground: 258 48% 7%;
 
-    --muted: 0 0% 20%;
-    --muted-foreground: 0 0% 70%;
+    /* #50207A - Deep Purple */
+    --deep-purple: 272 58% 30%;
 
-    --accent: 270 86% 86%;
-    --accent-foreground: 0 0% 10%;
+    --muted: 258 28% 15%;
+    --muted-foreground: 256 18% 66%;
+
+    --accent: 266 91% 86%;
+    --accent-foreground: 258 48% 7%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 15%;
-    --ring: 270 86% 86%;
+    --border: 260 25% 18%;
+    --input: 258 30% 13%;
+    --ring: 266 91% 86%;
 
     --radius: 1rem;
-    
-    /* Modern gradients - black with lavender and periwinkle */
-    --gradient-primary: linear-gradient(135deg, hsl(270 86% 86%), hsl(236 69% 70%));
-    --gradient-accent: linear-gradient(135deg, hsl(236 69% 70%), hsl(270 86% 86%));
-    --gradient-hero: linear-gradient(180deg, hsl(0 0% 8%) 0%, hsl(270 86% 86% / 0.1) 50%, hsl(236 69% 70% / 0.1) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(0 0% 12%), hsl(0 0% 15%));
-    --gradient-glow: radial-gradient(circle at 50% 50%, hsl(270 86% 86% / 0.2), hsl(236 69% 70% / 0.15), transparent 70%);
-    --gradient-text: linear-gradient(90deg, hsl(270 86% 86%), hsl(236 69% 70%));
-    --gradient-overlay: linear-gradient(135deg, hsl(270 86% 86% / 0.15), hsl(236 69% 70% / 0.15));
-    
-    /* Glowing shadows with lavender and periwinkle */
-    --shadow-primary: 0 0 50px hsl(270 86% 86% / 0.4);
-    --shadow-secondary: 0 0 50px hsl(236 69% 70% / 0.4);
-    --shadow-card: 0 10px 40px hsl(0 0% 0% / 0.8);
-    --shadow-blend: 0 0 60px hsl(270 86% 86% / 0.3), 0 0 80px hsl(236 69% 70% / 0.2);
-    
+
+    /* Gradients & Glows */
+    --gradient-primary: linear-gradient(135deg, #D6B9FC, #838CE5);
+    --gradient-deep: linear-gradient(135deg, #50207A, #838CE5);
+    --shadow-primary: 0 0 40px rgba(214, 185, 252, 0.28);
+    --shadow-secondary: 0 0 50px rgba(131, 140, 229, 0.25);
+    --shadow-card: 0 20px 50px rgba(5, 3, 12, 0.75);
+    --shadow-blend: 0 0 60px rgba(80, 32, 122, 0.45), 0 0 90px rgba(131, 140, 229, 0.15);
+
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
   .dark {
-    --background: 0 0% 8%;
-    --foreground: 0 0% 98%;
+    --background: 258 48% 5%;
+    --foreground: 260 30% 97%;
   }
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   * {
     @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 }

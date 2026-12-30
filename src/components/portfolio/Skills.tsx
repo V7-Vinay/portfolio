@@ -4,49 +4,58 @@ const skills = [
   {
     icon: Code2,
     title: "Frontend Development",
-    description: "React, TypeScript, Tailwind CSS, Next.js",
+    description: "React, TypeScript, Tailwind CSS, Next.js, Vite",
   },
   {
     icon: Palette,
     title: "UI/UX Design",
-    description: "Figma, Canva, Responsive Design",
+    description: "Figma, Canva, Responsive Design, Glassmorphism",
   },
   {
     icon: Rocket,
     title: "Backend & APIs",
-    description: "Node.js, REST APIs, GraphQL, PostgreSQL, MongoDB, Supabase",
+    description: "Node.js, Express, REST APIs, MongoDB, PostgreSQL, Firebase",
   },
   {
     icon: Zap,
     title: "Tools & Workflow",
-    description: "Git, Vercel, Github",
+    description: "Git, GitHub, Vercel, Render, Jest, Vitest",
   },
 ];
 
 export const Skills = () => {
   return (
-    <section id="skills" className="py-24 px-6 relative bg-background">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(270_86%_86%_/_0.12),transparent_50%),radial-gradient(ellipse_at_bottom,hsl(236_69%_70%_/_0.12),transparent_50%)]" />
-      <div className="container mx-auto relative z-10">
-        <h2 className="text-5xl font-bold mb-16 text-center bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-          Skills & Expertise
-        </h2>
-        
+    <section id="skills" className="py-24 px-6 relative bg-[#090612] overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_20%_20%,rgba(80,32,122,0.2),transparent_65%),radial-gradient(ellipse_45%_40%_at_80%_80%,rgba(131,140,229,0.12),transparent_65%)]" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="text-center mb-16">
+          <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-[#838CE5] mb-3">
+            Capabilities
+          </p>
+          <h2 className="text-4xl md:text-5xl font-medium tracking-[-0.02em] text-white">
+            Skills &amp;{" "}
+            <span className="bg-gradient-to-r from-[#D6B9FC] to-[#838CE5] bg-clip-text text-transparent">
+              Expertise
+            </span>
+          </h2>
+        </div>
+
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {skills.map((skill, index) => {
             const Icon = skill.icon;
             return (
               <div
                 key={index}
-                className="group backdrop-blur-sm bg-card/50 rounded-2xl p-6 border border-primary/20 hover:border-secondary/50 transition-all duration-500 hover:shadow-[0_0_50px_hsl(var(--primary)/0.4),0_0_70px_hsl(var(--secondary)/0.3)] hover:-translate-y-2"
+                className="group backdrop-blur-xl bg-[#130E22]/75 rounded-2xl p-6 border border-white/10 hover:border-[#D6B9FC]/40 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(80,32,122,0.35)] hover:-translate-y-1.5"
               >
-                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_20px_hsl(var(--primary)/0.3)]">
-                  <Icon className="text-primary-foreground" size={28} />
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#D6B9FC] to-[#838CE5] flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_24px_rgba(214,185,252,0.25)]">
+                  <Icon className="text-[#090612]" size={22} />
                 </div>
-                <h3 className="text-xl font-semibold mb-2 text-foreground">
+                <h3 className="text-lg font-semibold mb-2 text-white">
                   {skill.title}
                 </h3>
-                <p className="text-muted-foreground">
+                <p className="text-sm text-[#9E96B8] leading-relaxed">
                   {skill.description}
                 </p>
               </div>
