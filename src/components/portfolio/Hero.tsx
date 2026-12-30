@@ -45,7 +45,7 @@ export const Hero = () => {
               </button>
 
               <a
-                href="/resume.pdf"
+                href="/V7_Resume.pdf"
                 download="Vinay-Resume.pdf"
                 className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/[0.02] text-white hover:border-[#D6B9FC]/60 hover:bg-white/[0.06] px-7 py-3.5 text-[11px] font-semibold tracking-[0.14em] uppercase transition-all duration-300"
               >
