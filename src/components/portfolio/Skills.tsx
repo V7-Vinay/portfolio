@@ -1,25 +1,29 @@
-import { Code2, Palette, Rocket, Zap } from "lucide-react";
+import { Code2, Container, Database, Server } from "lucide-react";
 
 const skills = [
   {
     icon: Code2,
-    title: "Frontend Development",
-    description: "React, TypeScript, Tailwind CSS, Next.js, Vite",
+    title: "Frontend & UI",
+    description:
+      "React, TypeScript, Next.js, Tailwind CSS, Vite, Recharts, Responsive Design",
   },
   {
-    icon: Palette,
-    title: "UI/UX Design",
-    description: "Figma, Canva, Responsive Design, Glassmorphism",
-  },
-  {
-    icon: Rocket,
+    icon: Server,
     title: "Backend & APIs",
-    description: "Node.js, Express, REST APIs, MongoDB, PostgreSQL, Firebase",
+    description:
+      "Node.js, Express, Python, FastAPI, REST APIs, WebSockets, OAuth 2.0, RBAC",
   },
   {
-    icon: Zap,
-    title: "Tools & Workflow",
-    description: "Git, GitHub, Vercel, Render, Jest, Vitest",
+    icon: Database,
+    title: "Databases & AI",
+    description:
+      "PostgreSQL (pgvector), MongoDB, Redis, SQLAlchemy, RAG, Embeddings, Tree-sitter",
+  },
+  {
+    icon: Container,
+    title: "DevOps & Testing",
+    description:
+      "Docker, GitHub Actions, Git, Jest, Vitest, Pytest, Playwright, Vercel, Render",
   },
 ];
 

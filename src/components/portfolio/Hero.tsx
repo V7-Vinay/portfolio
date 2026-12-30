@@ -1,6 +1,11 @@
-import { Github, Linkedin, Mail, Star } from "lucide-react";
+import { ArrowUpRight, Github, Layers, Linkedin, Mail } from "lucide-react";
 
-const barHeights = [38, 62, 50, 82, 92, 68];
+const coreStack = [
+  { label: "Frontend", value: "React · TypeScript" },
+  { label: "Backend", value: "Node.js · FastAPI · Python" },
+  { label: "Data", value: "PostgreSQL · MongoDB · Redis" },
+  { label: "Infra", value: "Docker · GitHub Actions" },
+];
 
 export const Hero = () => {
   const scrollToSection = (id: string) => {
@@ -21,17 +26,17 @@ export const Hero = () => {
           {/* Left Column — Headline, Copy, Pill CTAs, Social Proof */}
           <div className="lg:col-span-6 space-y-7">
             <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-medium tracking-[-0.03em] leading-[1.08] text-white">
-              Building scalable{" "}
-              <span className="block">full-stack apps</span>
+              Secure web platforms{" "}
+              <span className="block">&amp; AI developer tools</span>
               <span className="block bg-gradient-to-r from-[#D6B9FC] to-[#838CE5] bg-clip-text text-transparent">
-                with modern UI
+                built end-to-end
               </span>
             </h1>
 
             <p className="text-sm sm:text-base text-[#9E96B8] max-w-md leading-relaxed">
-              Hi, I&apos;m Vinay — a full-stack MERN &amp; React developer crafting
-              high-performance web applications, secure REST APIs, and sleek
-              digital experiences.
+              I&apos;m Vinay, a full-stack developer in Bangalore. I build secure
+              web platforms and AI-powered developer tools with React,
+              TypeScript, Node.js, Python, PostgreSQL, Redis, and Docker.
             </p>
 
             {/* Pill CTAs matching reference */}
@@ -84,13 +89,11 @@ export const Hero = () => {
               </div>
 
               <div className="space-y-0.5">
-                <div className="flex items-center gap-1 text-[#D6B9FC]">
-                  {[...Array(5)].map((_, idx) => (
-                    <Star key={idx} size={12} className="fill-[#D6B9FC]" />
-                  ))}
-                </div>
+                <p className="text-xs font-medium text-white">
+                  Open to SWE Internships &amp; 2027 Full-Time Roles
+                </p>
                 <p className="text-[11px] text-[#9E96B8] tracking-wide">
-                  MERN Stack · React · TypeScript · Tailwind
+                  React · TypeScript · Node.js · Python · FastAPI · PostgreSQL · Redis · Docker
                 </p>
               </div>
             </div>
@@ -153,57 +156,56 @@ export const Hero = () => {
                 </div>
               </div>
 
-              {/* Bottom-Right Floating Card: Circular Progress Ring */}
-              <div className="absolute -bottom-5 right-0 sm:-right-2 w-44 sm:w-48 p-4 rounded-2xl bg-[#161026]/85 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.75)]">
-                <p className="text-[10px] font-medium tracking-[0.16em] uppercase text-[#9E96B8] mb-2">
-                  Code Quality
-                </p>
-                <div className="relative flex items-center justify-center py-1">
-                  <svg viewBox="0 0 100 100" className="w-24 h-24 -rotate-90">
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="38"
-                      fill="none"
-                      stroke="rgba(80, 32, 122, 0.45)"
-                      strokeWidth="8"
-                    />
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="38"
-                      fill="none"
-                      stroke="#D6B9FC"
-                      strokeWidth="8"
-                      strokeLinecap="round"
-                      strokeDasharray="238.76"
-                      strokeDashoffset="24"
-                    />
-                  </svg>
-                  <span className="absolute text-lg font-semibold text-white">
-                    90%
+              {/* Bottom-Right Floating Card: GitHub Link */}
+              <a
+                href="https://github.com/V7-Vinay"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/gh absolute -bottom-5 right-0 sm:-right-2 w-48 sm:w-52 p-4 rounded-2xl bg-[#161026]/90 backdrop-blur-xl border border-white/10 hover:border-[#D6B9FC]/50 shadow-[0_20px_50px_rgba(0,0,0,0.75)] transition-all duration-300"
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] font-medium tracking-[0.16em] uppercase text-[#9E96B8]">
+                    GitHub
                   </span>
+                  <ArrowUpRight
+                    size={14}
+                    className="text-[#D6B9FC] group-hover/gh:translate-x-0.5 group-hover/gh:-translate-y-0.5 transition-transform"
+                  />
                 </div>
-              </div>
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-[#50207A]/50 border border-[#D6B9FC]/25 flex items-center justify-center text-[#D6B9FC]">
+                    <Github size={17} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-white">
+                      @V7-Vinay
+                    </p>
+                    <p className="text-[11px] text-[#9E96B8]">
+                      View repos &amp; CI
+                    </p>
+                  </div>
+                </div>
+              </a>
 
-              {/* Bottom-Left Floating Card: Bar Chart */}
-              <div className="absolute -bottom-6 left-0 sm:-left-4 w-48 sm:w-52 p-4 rounded-2xl bg-[#161026]/85 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.75)]">
-                <p className="text-[10px] font-medium tracking-[0.16em] uppercase text-[#9E96B8] mb-3">
-                  Commit Velocity
-                </p>
-                <div className="flex items-end justify-between gap-2 h-20 pt-2">
-                  {barHeights.map((height, idx) => (
+              {/* Bottom-Left Floating Card: Core Stack */}
+              <div className="absolute -bottom-6 left-0 sm:-left-4 w-56 sm:w-60 p-4 rounded-2xl bg-[#161026]/90 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.75)]">
+                <div className="flex items-center gap-1.5 mb-3">
+                  <Layers size={12} className="text-[#D6B9FC]" />
+                  <p className="text-[10px] font-medium tracking-[0.16em] uppercase text-[#9E96B8]">
+                    Core Stack
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  {coreStack.map((item) => (
                     <div
-                      key={idx}
-                      className="flex-1 rounded-t-md transition-all duration-500"
-                      style={{
-                        height: `${height}%`,
-                        background:
-                          idx % 2 === 0
-                            ? "linear-gradient(180deg, #D6B9FC 0%, rgba(80,32,122,0.5) 100%)"
-                            : "linear-gradient(180deg, #838CE5 0%, rgba(80,32,122,0.4) 100%)",
-                      }}
-                    />
+                      key={item.label}
+                      className="flex items-baseline justify-between gap-2 text-[11px]"
+                    >
+                      <span className="text-[#9E96B8]">{item.label}</span>
+                      <span className="text-white/95 font-medium text-right">
+                        {item.value}
+                      </span>
+                    </div>
                   ))}
                 </div>
               </div>

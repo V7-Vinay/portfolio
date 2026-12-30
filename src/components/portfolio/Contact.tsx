@@ -1,6 +1,6 @@
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -42,35 +42,28 @@ export const Contact = () => {
                 Let&apos;s work together
               </h3>
               <p className="text-sm sm:text-base text-[#9E96B8] leading-relaxed">
-                Have a project or opportunity in mind? Drop a message and let&apos;s
-                build something impactful together.
+                Open to software engineering internships, 2027 full-time roles,
+                and collaborative builds. Drop a message or reach out directly.
               </p>
             </div>
 
             <div className="space-y-5">
-              <div className="flex items-center gap-4">
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#D6B9FC] to-[#838CE5] flex items-center justify-center shadow-[0_0_20px_rgba(214,185,252,0.25)]">
+              <a
+                href="mailto:vinyvini718@gmail.com"
+                className="flex items-center gap-4 group"
+              >
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#D6B9FC] to-[#838CE5] flex items-center justify-center shadow-[0_0_20px_rgba(214,185,252,0.25)] group-hover:scale-105 transition-transform">
                   <Mail className="text-[#090612]" size={18} />
                 </div>
                 <div>
                   <p className="text-xs uppercase tracking-wider text-[#9E96B8]">
                     Email
                   </p>
-                  <p className="text-sm text-white">vinyvini718@gmail.com</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#D6B9FC] to-[#838CE5] flex items-center justify-center shadow-[0_0_20px_rgba(214,185,252,0.25)]">
-                  <Phone className="text-[#090612]" size={18} />
-                </div>
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-[#9E96B8]">
-                    Phone
+                  <p className="text-sm text-white group-hover:text-[#D6B9FC] transition-colors">
+                    vinyvini718@gmail.com
                   </p>
-                  <p className="text-sm text-white">+91 8431166456</p>
                 </div>
-              </div>
+              </a>
 
               <div className="flex items-center gap-4">
                 <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#D6B9FC] to-[#838CE5] flex items-center justify-center shadow-[0_0_20px_rgba(214,185,252,0.25)]">
@@ -80,9 +73,32 @@ export const Contact = () => {
                   <p className="text-xs uppercase tracking-wider text-[#9E96B8]">
                     Location
                   </p>
-                  <p className="text-sm text-white">Banashankari, Bangalore</p>
+                  <p className="text-sm text-white">Bangalore</p>
                 </div>
               </div>
+            </div>
+
+            <div className="flex items-center gap-3 pt-2">
+              <a
+                href="https://github.com/V7-Vinay"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-xs font-medium text-white hover:border-[#D6B9FC]/60 hover:text-[#D6B9FC] transition-colors"
+              >
+                <Github size={15} />
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/vinay-gb-2918842a2/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-xs font-medium text-white hover:border-[#838CE5]/60 hover:text-[#838CE5] transition-colors"
+              >
+                <Linkedin size={15} />
+                LinkedIn
+              </a>
             </div>
           </div>
 
